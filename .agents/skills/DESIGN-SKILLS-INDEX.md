@@ -30,3 +30,17 @@ Always inspect the actual client, content, audience and existing code before cho
 - `pwa-device-capabilities` — installability, offline behavior and permission-based device APIs.
 
 For every delivery, combine the responsive, accessibility, compatibility and performance skills. Add mobile-first and tablet/desktop guidance for the target audience; use PWA capabilities only when they genuinely benefit the project. Verify behavior across representative viewport sizes, browsers and input methods before calling the site device-optimised.
+
+## Business discovery, lead generation and outreach skills
+- `local-business-discovery` — discover active local businesses through lawful public sources.
+- `website-gap-audit` — verify no official website versus weak, broken or uncertain website status.
+- `ethical-b2b-prospect-list-building` — define the ICP, build evidence-backed prospect batches and control quality.
+- `business-contact-verification` — identify appropriate public business contact routes and handle verification/bounces.
+- `b2b-lead-enrichment-deduplication` — enrich company records, resolve duplicates and preserve provenance.
+- `b2b-outreach-compliance` — jurisdiction-aware checks for EU, UK and US business outreach.
+- `lead-scoring-and-outreach-personalization` — rank prospects by evidence and prepare relevant individual outreach.
+
+Recommended agency workflow:
+`local-business-discovery` → `website-gap-audit` → `ethical-b2b-prospect-list-building` → `business-contact-verification` → `b2b-lead-enrichment-deduplication` → `lead-scoring-and-outreach-personalization` → `b2b-outreach-compliance`.
+
+These skills are designed for a free-first, evidence-led workflow. They do not authorise paid data providers, bulk scraping, mass unsolicited email, phone calls, or bypassing source terms. Verify applicable law and source permissions for each geography before contacting prospects.
