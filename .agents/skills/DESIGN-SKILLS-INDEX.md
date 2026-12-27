@@ -44,3 +44,14 @@ Recommended agency workflow:
 `local-business-discovery` → `website-gap-audit` → `ethical-b2b-prospect-list-building` → `business-contact-verification` → `b2b-lead-enrichment-deduplication` → `lead-scoring-and-outreach-personalization` → `b2b-outreach-compliance`.
 
 These skills are designed for a free-first, evidence-led workflow. They do not authorise paid data providers, bulk scraping, mass unsolicited email, phone calls, or bypassing source terms. Verify applicable law and source permissions for each geography before contacting prospects.
+
+## Award-caliber website creation and independent visual QA
+Imported from `juliobsz/skills` under its MIT license; source license is preserved as `awwwards-MIT-LICENSE`.
+
+- `awwwards/SKILL.md` — `/awwwards`: creative direction, distinctive concepts, brand-specific art direction, typography, layout, motion, WebGL, real content, SEO, accessibility, performance and browser-verified delivery.
+- `awwwards/references/` — full design, stack, motion, WebGL, content and quality reference library.
+- `awwwards/scripts/` — browser audit, screenshot, font and local serving helpers.
+- `jury/SKILL.md` — `/jury`: independent website scoring and evidence-based fix prioritisation.
+- `jury/references/` and `jury/scripts/` — scoring rubric, calibration and browser audit tooling.
+
+Prerequisites for the upstream workflows include Node.js 22.20+ for the skills CLI (helper scripts require Node 20+), Playwright and axe-core for browser screenshots/accessibility checks, and a model that can inspect screenshots. Deployment accounts are only needed if deployment is requested. These files are installed in this repository; they are not globally installed on every coding agent or device.
