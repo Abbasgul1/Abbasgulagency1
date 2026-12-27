@@ -71,3 +71,18 @@ Important operating notes:
 - Email verification cannot guarantee zero bounces or inbox placement. Unknown/catch-all and risky addresses should be held or excluded; hard bounces are permanently suppressed.
 - Do not use bulk sending to bypass provider limits or applicable law. Keep the existing agency limit of up to three individually verified, lawful initial outreach messages per daily run unless explicitly changed, and only increase within legal, provider and reputation limits.
 - For agency demos, create private or unlisted concept previews, verify the URL, and never publish to a prospect's production website without agreement.
+
+
+## Additional website quality and email verification skills (27 Dec 2026)
+
+Imported additional MIT-licensed upstream skills with their licence notices preserved:
+
+- `website-standards-auditor/` from `Abhishek-Chougule/website-standards-auditor` — full two-phase audit workflow for engineering, SEO/GEO/AEO, structured data, accessibility, performance, compliance and technical website standards. Includes its supporting references, audit scripts and selected templates. Licence: `website-standards-auditor-MIT-LICENSE`.
+- `web-quality-skills/` from `addyosmani/web-quality-skills` — six focused skills: `web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `seo` and `best-practices`. Includes the selected measurement, RUM, WCAG, security, structured-data and metric references. Licence: `web-quality-skills-MIT-LICENSE`.
+- `bouncer-email-verification/` from `bouncer-admin/email-verification-skills` — 13 email verification playbooks for list hygiene, catch-all/risky results, hard-bounce prevention, spam-trap risk, privacy/vendor checks, verification timing and interpreting results. Licence: `bouncer-email-verification-MIT-LICENSE`.
+
+Operational notes:
+- The Bouncer collection is primarily decision guidance; it does not include a live verification API or provide free mailbox verification. A separate service would be needed for actual SMTP/provider checks, and no paid service has been connected.
+- Verification does not establish lawful permission to contact someone, guarantee zero bounces, or guarantee inbox placement. Check lawful basis and applicable EU/UK/US rules independently.
+- Keep hard bounces suppressed, hold unknown/catch-all addresses, and never bypass provider limits or suppression lists.
+- Website auditor scripts and web-quality workflows require compatible Python/browser tooling where indicated. Missing optional tooling must be reported rather than simulated.
