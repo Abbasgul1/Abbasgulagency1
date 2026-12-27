@@ -55,3 +55,19 @@ Imported from `juliobsz/skills` under its MIT license; source license is preserv
 - `jury/references/` and `jury/scripts/` — scoring rubric, calibration and browser audit tooling.
 
 Prerequisites for the upstream workflows include Node.js 22.20+ for the skills CLI (helper scripts require Node 20+), Playwright and axe-core for browser screenshots/accessibility checks, and a model that can inspect screenshots. Deployment accounts are only needed if deployment is requested. These files are installed in this repository; they are not globally installed on every coding agent or device.
+
+## Email operations, deliverability and website-demo outreach
+The following two MIT-licensed skill libraries were imported with their original licence notices:
+- `email-skills/` from `chunkydotdev/email-skills` — 26 lifecycle skills covering diagnostics, SPF/DKIM/DMARC, provider setup, sender reputation, warmup, inbox placement, cold outreach, sequences, copywriting, HTML email, spam-filter avoidance, compliance, suppression, bounce handling, rate limits, monitoring, webhooks, replies and inbox security.
+- `claude-outreach/skills/` from `emelia-io/claude-outreach` — 17 B2B outreach skills covering ICP, lead sourcing, filtering, enrichment, email finding and verification, offer design, personalisation, sequencing, deliverability, campaign launch, reply handling and campaign audit.
+- Licence files: `email-skills-MIT-LICENSE` and `claude-outreach-MIT-LICENSE`.
+
+Agency-specific workflow skills:
+- `website-demo-outreach` — create a tailored, verified demo for a qualified business and prepare a relevant invitation.
+- `email-campaign-volume-guardrails` — govern volume, recipient eligibility, pacing, suppression and stop conditions.
+
+Important operating notes:
+- The Emelia campaign integration requires an Emelia account/API or MCP connection to actually launch campaigns. Without it, the imported skills are procedural guidance/dry-run only; no paid account was connected.
+- Email verification cannot guarantee zero bounces or inbox placement. Unknown/catch-all and risky addresses should be held or excluded; hard bounces are permanently suppressed.
+- Do not use bulk sending to bypass provider limits or applicable law. Keep the existing agency limit of up to three individually verified, lawful initial outreach messages per daily run unless explicitly changed, and only increase within legal, provider and reputation limits.
+- For agency demos, create private or unlisted concept previews, verify the URL, and never publish to a prospect's production website without agreement.
