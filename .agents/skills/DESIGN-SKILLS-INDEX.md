@@ -79,7 +79,7 @@ Imported additional MIT-licensed upstream skills with their licence notices pres
 
 - `website-standards-auditor/` from `Abhishek-Chougule/website-standards-auditor` — full two-phase audit workflow for engineering, SEO/GEO/AEO, structured data, accessibility, performance, compliance and technical website standards. Includes its supporting references, audit scripts and selected templates. Licence: `website-standards-auditor-MIT-LICENSE`.
 - `web-quality-skills/` from `addyosmani/web-quality-skills` — six focused skills: `web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `seo` and `best-practices`. Includes the selected measurement, RUM, WCAG, security, structured-data and metric references. Licence: `web-quality-skills-MIT-LICENSE`.
-- `bouncer-email-verification/` from `bouncer-admin/email-verification-skills` — 13 email verification playbooks for list hygiene, catch-all/risky results, hard-bounce prevention, spam-trap risk, privacy/vendor checks, verification timing and interpreting results. Licence: `bouncer-email-verification-MIT-LICENSE`.
+- `bouncer-email-verification/` from `bouncer-admin/email-verification-skills` — 14 email verification playbooks for list hygiene, catch-all/risky results, hard-bounce prevention, spam-trap risk, privacy/vendor checks, verification timing and interpreting results. Licence: `bouncer-email-verification-MIT-LICENSE`.
 
 Operational notes:
 - The Bouncer collection is primarily decision guidance; it does not include a live verification API or provide free mailbox verification. A separate service would be needed for actual SMTP/provider checks, and no paid service has been connected.
