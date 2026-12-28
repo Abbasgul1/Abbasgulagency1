@@ -15,3 +15,11 @@ A lightweight, responsive starter website for the website-agency project.
 In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. GitHub Pages will provide the published URL after deployment completes.
 
 This is a starter template, not a claim that the agency has completed client projects or has launched a live production site.
+
+
+## Operations and delivery
+
+- [Agency operations baseline](AGENCY-OPERATIONS-BASELINE.md)
+- [Client project delivery kit](CLIENT-DELIVERY-KIT.md)
+
+The repository is a working starter. A website source file does not establish that a site is deployed or live.
