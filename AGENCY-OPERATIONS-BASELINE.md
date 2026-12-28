@@ -57,3 +57,8 @@ Progress means a verified artifact or business outcome: a tested website change,
 - Review relevant reply threads before any follow-up. Stop all outreach immediately after a reply or objection; classify auto-replies separately from genuine interest.
 - The current suppression ledger includes one permanent 550 5.1.1 hard-bounce suppression and four temporary-hold business entries, including two reported timeouts for Airpark Auto Clinic. Keep them held unless the stated temporary issue is demonstrably resolved; at most one retry per affected address.
 - The latest sender audit could not retrieve Gmail profile or sending-alias details. SPF/DKIM/DMARC, provider limits, reputation and required sender postal disclosure remain unverified. No new cold email is authorised until these gates pass.
+
+
+## Client delivery readiness artifact
+
+- `CLIENT-DELIVERY-KIT.md` provides reusable project-intake, scope-acceptance, build-plan, QA and handover templates. Use it only after a customer enquiry and before agreeing production work. It is a template, not a quote, contract or promise.
