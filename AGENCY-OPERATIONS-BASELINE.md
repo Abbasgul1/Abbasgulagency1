@@ -62,3 +62,8 @@ Progress means a verified artifact or business outcome: a tested website change,
 ## Client delivery readiness artifact
 
 - `CLIENT-DELIVERY-KIT.md` provides reusable project-intake, scope-acceptance, build-plan, QA and handover templates. Use it only after a customer enquiry and before agreeing production work. It is a template, not a quote, contract or promise.
+
+
+## Website launch control
+
+See [AGENCY-WEBSITE-LAUNCH-CHECKLIST.md](AGENCY-WEBSITE-LAUNCH-CHECKLIST.md) for the current source-level review, publication blockers and verification requirements. Do not treat the rebuild branch as production-ready until those checks pass.
