@@ -21,5 +21,6 @@ This is a starter template, not a claim that the agency has completed client pro
 
 - [Agency operations baseline](AGENCY-OPERATIONS-BASELINE.md)
 - [Client project delivery kit](CLIENT-DELIVERY-KIT.md)
+- [Agency website launch checklist](AGENCY-WEBSITE-LAUNCH-CHECKLIST.md)
 
 The repository is a working starter. A website source file does not establish that a site is deployed or live.
