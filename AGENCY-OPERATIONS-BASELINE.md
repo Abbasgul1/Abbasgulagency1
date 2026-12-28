@@ -46,3 +46,14 @@ Last reviewed: 28 December 2026
 ## Definition of progress
 
 Progress means a verified artifact or business outcome: a tested website change, a qualified and legally eligible prospect, a working private demo, a confirmed customer conversation, an agreed scope, a delivered project or a payment. Planning and API acceptance alone are not outcomes.
+
+
+## Private recordkeeping and current target (updated 28 December 2026)
+
+- The user's current explicit target is up to 100 individually researched and personalised initial business outreach emails per daily run (approximately 3,000 per 30 days). This supersedes the older three-message default, but is a ceiling/goal only; it never overrides law, sender readiness, provider limits, recipient eligibility, deduplication or deliverability.
+- The private ChatGPT Library folder `/Abbasgulagency` is the source of truth for prospect-level personal data, email addresses, replies, bounce evidence, opt-outs, suppression records and daily activity ledgers. Read the current `suppression-ledger.csv` and daily ledger before every prospecting or sending run. If either cannot be accessed or reconciled, hold all outbound sends.
+- Update the private suppression ledger and append a factual dated daily-run record after each run. Never put prospect contact data or suppression details in this public GitHub repository.
+- Gmail Sent-folder membership, account identity or a mailbox search result does not prove that this assistant sent a message. Count only sends verifiably initiated by this assistant; distinguish provider acceptance from confirmed delivery.
+- Review relevant reply threads before any follow-up. Stop all outreach immediately after a reply or objection; classify auto-replies separately from genuine interest.
+- The current suppression ledger includes one permanent 550 5.1.1 hard-bounce suppression and four temporary-hold business entries, including two reported timeouts for Airpark Auto Clinic. Keep them held unless the stated temporary issue is demonstrably resolved; at most one retry per affected address.
+- The latest sender audit could not retrieve Gmail profile or sending-alias details. SPF/DKIM/DMARC, provider limits, reputation and required sender postal disclosure remain unverified. No new cold email is authorised until these gates pass.
