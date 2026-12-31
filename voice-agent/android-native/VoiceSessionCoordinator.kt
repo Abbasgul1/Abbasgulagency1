@@ -20,13 +20,18 @@ class VoiceSessionCoordinator(
     fun currentSnapshot(): VoiceSessionSnapshot = synchronized(lock) { snapshot }
 
     fun start() {
-        val next = synchronized(lock) {
-            val updated = VoiceSessionReducer.reduce(snapshot, VoiceSessionEvent.USER_STARTED)
-            snapshot = updated
-            updated
+        val shouldStart = synchronized(lock) {
+            if (snapshot.sessionActive) {
+                false
+            } else {
+                snapshot = VoiceSessionReducer.reduce(snapshot, VoiceSessionEvent.USER_STARTED)
+                snapshot.sessionActive
+            }
         }
-        observer.onStateChanged(next)
-        if (next.sessionActive) startMicrophone()
+        if (shouldStart) {
+            observer.onStateChanged(currentSnapshot())
+            startMicrophone()
+        }
     }
 
     fun stop() {
