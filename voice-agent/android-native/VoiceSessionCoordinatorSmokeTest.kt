@@ -61,7 +61,7 @@ private class FakeObserver : VoiceSessionObserver {
     override fun onAssistantReply(text: String) { replies += text }
 }
 
-fun main() {
+fun runVoiceSessionCoordinatorSmokeTest() {
     val mic = FakeMicrophone()
     val stt = FakeStt()
     val tts = FakeTts()
