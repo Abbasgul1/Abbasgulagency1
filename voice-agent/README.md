@@ -23,3 +23,12 @@ A separate telephony integration would be required and is not included. Do not e
 
 ## Zero-cost rule
 This prototype contains no paid API, telephony provider, hosted database, analytics, tracking, or external runtime dependency. Hosting it publicly may still depend on the user's existing free hosting quota and platform terms.
+
+
+## Next development stage: local conversational engine
+
+The `local-lab/` folder contains an experimental local-model conversation interface. It uses a locally running Ollama model to generate context-aware replies instead of the original fixed keyword responses.
+
+See [Local Conversational Voice Lab](local-lab/README.md) for setup instructions. This requires a Windows/macOS/Linux computer with Python and Ollama installed. It is not a telephone agent and does not make calls. The browser voice input is a compatibility-dependent speech-recognition feature, not a production streaming audio system.
+
+**Status:** source files are committed on the development branch and awaiting review. The local runtime has not yet been tested on the user's hardware.
