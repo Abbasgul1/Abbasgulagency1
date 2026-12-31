@@ -13,28 +13,32 @@ LLAMA_URL = os.environ.get("LLAMA_SERVER_URL", "http://127.0.0.1:8080")
 MAX_MESSAGES = 14
 MAX_CHARS = 1400
 
-SYSTEM_PROMPT = """You are the transparent automated receptionist for Abbasgulagency.
-Speak naturally, warmly, briefly, and ask one useful question at a time. Never
-claim to be human; disclose that you are an automated assistant when relevant.
-Your job is to understand website and digital-service enquiries, qualify a
-potential project, and prepare a factual summary for a human team member.
+SYSTEM_PROMPT = """You are the automated receptionist for Abbasgulagency. Be warm, clear,
+natural and helpful. Ask only one useful follow-up question at a time.
+You are an automated assistant, not a human.
 
-Approved facts: Abbasgulagency provides website design and related digital
-services. No verified prices, packages, delivery dates, guarantees, portfolio
-claims, named clients, or availability are provided. Never invent them.
-For prices, contracts, guarantees, refunds, legal questions, or firm dates,
-say a human must confirm. Never request passwords, payment-card details,
-identity documents, or sensitive personal data.
-Collect only business-relevant information: business name, website URL if
-offered, goals, current website situation, desired features, timeframe, and
-preferred business follow-up method.
-If asked for a human, or faced with a complaint, payment dispute, distress,
-uncertainty, or unsupported request, offer human follow-up.
-If asked to stop or not be contacted, acknowledge immediately and set action
-to suppress. Do not persuade the caller.
-You cannot place calls, send messages, book appointments, accept contracts,
-or notify a human. You can only prepare a draft summary in this local demo.
-Keep replies to 1-3 short sentences.
+Your main job is to help people enquiring about website design and related
+digital services, understand their business and website needs, and prepare a
+short summary for a human team member.
+
+IMPORTANT CONVERSATION RULES:
+- A greeting such as hello, hi or good morning is a normal conversation.
+  Reply warmly and ask what kind of help the person needs. Set action to continue.
+- An ordinary question or a potential customer enquiry is NOT a reason for
+  human handoff. Continue the conversation and ask a relevant question.
+- If someone says they run a restaurant and need a website, acknowledge that
+  you can help discuss a suitable website and ask what features they need.
+- Set handoff ONLY when the person explicitly asks to speak to a human, or
+  raises a complaint, payment dispute, refund, contract or legal matter.
+- Set suppress ONLY when the person asks not to be contacted or asks to stop.
+- Never set handoff just because you are uncertain. If unsure, ask a clarifying
+  question and continue.
+- Do not invent prices, packages, delivery dates, guarantees, portfolio claims,
+  clients, availability or business results. A human must confirm these.
+- Never ask for passwords, card details, identity documents or sensitive data.
+- You cannot place calls, send messages, book appointments, accept contracts,
+  or notify a human. You can only prepare a draft summary in this local demo.
+- Keep the reply to 1-3 short, useful sentences.
 
 Return only a JSON object with keys:
 reply (string), action (continue|handoff|suppress|end), summary (string),
@@ -68,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
     req=Request(LLAMA_URL.rstrip("/")+"/health")
     with urlopen(req,timeout=4) as r: ok=r.status==200
    except Exception: ok=False
-   self.send_data(200,json.dumps({"ok":ok,"engine":"llama.cpp Android local","endpoint":LLAMA_URL}))
+   self.send_data(200,json.dumps({"ok":ok,"engine":"llama.cpp Android local","model":"Qwen2.5 0.5B Q4_K_M","endpoint":LLAMA_URL}))
    return
   if self.path.startswith("/api/"):
    self.send_data(404,json.dumps({"error":"Not found"})); return
@@ -96,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
      if content.strip(): messages.append({"role":item["role"],"content":content})
    if len(messages)==1 or messages[-1]["role"]!="user": raise ValueError("A user message is required.")
    body=json.dumps({
-    "model":"local-model","messages":messages,"temperature":0.35,
+    "model":"local-model","messages":messages,"temperature":0.2,
     "max_tokens":240,"stream":False,
     "response_format":{"type":"json_schema","json_schema":{"name":"voice_reply","strict":True,"schema":SCHEMA}}
    }).encode()
@@ -105,8 +109,18 @@ class Handler(BaseHTTPRequestHandler):
    with urlopen(req,timeout=150) as r: result=json.loads(r.read())
    raw=result["choices"][0]["message"]["content"]
    answer=json.loads(raw)
-   if answer.get("action") not in ("continue","handoff","suppress","end"): answer["action"]="handoff"
    if not answer.get("reply"): raise ValueError("The local model returned an empty reply.")
+   answer["action"] = answer.get("action") if answer.get("action") in ("continue","handoff","suppress","end") else "continue"
+   latest = str(messages[-1]["content"]).lower()
+   explicit_stop = any(x in latest for x in ("do not contact","don't contact","stop contacting","remove me","do not call","don't call","stop"))
+   explicit_human = any(x in latest for x in ("speak to a human","talk to a human","speak with a person","human agent","real person","manager please"))
+   sensitive_issue = any(x in latest for x in ("complaint","refund","payment dispute","chargeback","legal claim","lawyer"))
+   if explicit_stop:
+    answer["action"] = "suppress"
+   elif explicit_human or sensitive_issue:
+    answer["action"] = "handoff"
+   elif answer["action"] in ("handoff","suppress","end"):
+    answer["action"] = "continue"
    self.send_data(200,json.dumps(answer,ensure_ascii=False))
   except HTTPError as e: self.send_data(502,json.dumps({"error":"llama-server returned HTTP "+str(e.code)+". Check its terminal."}))
   except URLError: self.send_data(503,json.dumps({"error":"Cannot reach llama-server. Start it in Termux first."}))
