@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 from pathlib import Path
-import json, os
+import json, os, mimetypes
 
 ROOT = Path(__file__).resolve().parent
 HOST = os.environ.get("VOICE_AGENT_HOST", "127.0.0.1")
@@ -63,9 +63,6 @@ class Handler(BaseHTTPRequestHandler):
   self.wfile.write(data)
 
  def do_GET(self):
-  if self.path in ("/","/index.html"):
-   f=ROOT/"index.html"
-   if f.exists(): self.send_data(200,f.read_bytes(),"text/html; charset=utf-8"); return
   if self.path=="/api/health":
    try:
     req=Request(LLAMA_URL.rstrip("/")+"/health")
@@ -73,6 +70,15 @@ class Handler(BaseHTTPRequestHandler):
    except Exception: ok=False
    self.send_data(200,json.dumps({"ok":ok,"engine":"llama.cpp Android local","endpoint":LLAMA_URL}))
    return
+  if self.path.startswith("/api/"):
+   self.send_data(404,json.dumps({"error":"Not found"})); return
+  rel=self.path.split("?",1)[0].lstrip("/") or "index.html"
+  target=(ROOT/rel).resolve()
+  if target.is_relative_to(ROOT.resolve()) and target.is_file():
+   mime=mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+   if target.suffix==".webmanifest": mime="application/manifest+json"
+   if target.suffix in (".html",".js",".md",".svg"): mime += "; charset=utf-8"
+   self.send_data(200,target.read_bytes(),mime); return
   self.send_data(404,json.dumps({"error":"Not found"}))
 
  def do_POST(self):
