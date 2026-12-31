@@ -1,84 +1,74 @@
 # Abbasgulagency Conversational Voice Agent — Engineering Foundation
 
-## Current truth
+## Product target
 
-The existing `index.html` is a browser speech rehearsal demo. It uses browser speech synthesis and (where supported) browser speech recognition with simple keyword-based responses. It is not a telephone system, does not have a language model, does not have persistent customer records, and cannot place or receive PSTN calls.
+Build a transparent, permission-led voice receptionist for Abbasgulagency that feels like a natural live conversation, not a push-to-talk chatbot. The target interaction is hands-free turn-taking with low latency, interruption/barge-in, context retention, and spoken responses. Full-duplex audio (listening while speaking) is a later milestone and must not be claimed until implemented and tested.
 
-Do not describe the current demo as an autonomous sales agent or claim that it can call clients.
+The agent must hold natural multi-turn conversations, answer only from approved agency facts, qualify website enquiries, prepare accurate lead summaries, escalate appropriate issues, respect opt-outs, disclose that it is automated, and never invent prices, delivery dates, guarantees, client results or availability.
 
-## Target product
+## Current implementation — honest status (2026-12-31)
 
-Build a transparent, permission-led voice receptionist for Abbasgulagency that can:
+- The user built llama.cpp on an Android phone using Termux and downloaded Qwen2.5 0.5B Q4_K_M.
+- voice-agent/local-lab/android_server.py bridges a browser page to llama.cpp's local OpenAI-compatible endpoint.
+- voice-agent/local-lab/index.html is a browser UI with optional Web Speech API recognition and speech synthesis. A hands-free, turn-by-turn mode attempts to restart recognition after a spoken reply.
+- This is not ChatGPT Voice, not full-duplex streaming audio, and not a native Android foreground service.
+- Web Speech recognition is browser/device dependent and may use a remote service. It is not guaranteed offline.
+- The 0.5B model is a very small experimental model and may produce weak or malformed responses. Prompt changes cannot turn it into a large high-quality model.
+- Background continuity is not guaranteed. Android battery optimisation, Chrome suspension, microphone restrictions and Termux process lifecycle can interrupt it.
+- No real phone calls, SIP/PSTN, customer database, notification delivery or appointments are implemented.
+- Latest code changes are committed to the development branch, but must be pulled onto the phone and tested. A GitHub commit is not proof of device functionality.
 
-1. Hold natural, multi-turn conversations and understand paraphrases, interruptions, clarifications, and follow-up questions.
-2. Answer only from an approved agency knowledge base (services, process, portfolio, service areas, and verified policies).
-3. Qualify an enquiry by learning the business's goals, current website situation, desired features, timeframe, and preferred follow-up channel.
-4. Create a structured lead summary and request a human follow-up.
-5. Escalate complaints, legal questions, pricing negotiations, contractual questions, uncertainty, and requests for a human.
-6. Respect opt-outs and suppress further contact when requested.
-7. Disclose that it is an automated assistant and never impersonate a human.
+## Architecture decision: stop extending the browser prototype as if it were the final voice product
 
-## Architecture (separate the capabilities)
+The browser prototype remains a low-cost diagnostic harness only. A production-quality voice agent needs separate layers:
 
-### A. Conversation engine
-A server-side, OpenAI-compatible language-model interface with a strict system prompt and retrieval from an approved, versioned agency knowledge base. The model must not invent prices, guarantees, client results, availability, or contract terms. It must return structured conversation actions (reply, ask, collect, handoff, end) alongside natural-language speech.
+### 1. Audio session and turn manager
+- Capture microphone audio during an active, user-started session.
+- Voice activity detection identifies speech start/end and end-of-turn.
+- Maintain explicit states: idle, listening, thinking, speaking, interrupted and error.
+- Barge-in stops TTS playback when the user begins speaking.
+- Use streaming events and partial transcripts rather than waiting for one whole browser recognition result.
+- Add visible session indicators, mute/stop controls, permission explanations and recovery.
 
-A model endpoint and hosting environment are not included in the current GitHub Pages demo. A hosted model may incur charges; a local model requires a computer that remains online and has sufficient resources. Do not silently add a paid API or hard-code credentials in browser code.
+### 2. Speech recognition and speech synthesis
+Evaluate supported on-device Android components for streaming STT and TTS, Italian and English coverage, offline availability, latency, licences and device compatibility. Android SpeechRecognizer is not guaranteed offline or continuous across devices. Android TextToSpeech is a fallback, not inherently a low-latency neural streaming voice. Whisper/faster-whisper and Piper are candidates but must be benchmarked. Do not silently upload microphone audio to a cloud provider.
 
-### B. Speech interface
-Use streaming speech-to-text and text-to-speech with interruption/barge-in support, silence handling, and clear fallback states. Browser Web Speech APIs can support a limited demo but are browser-dependent and are not a production telephony audio pipeline.
+### 3. Conversation engine
+Keep the model interface replaceable. Maintain bounded context and use approved agency facts only. Deterministic policy rules must override model output for opt-out and explicit human requests. Test paraphrased enquiries before changing prompts or models. Never expose credentials in client code.
 
-### C. Telephony gateway
-A separate SIP/PBX or telephony provider is required for real telephone calls. It must support inbound routing first. Outbound dialing must remain disabled until a human has verified recipient-specific legal eligibility and approved the call. A public business number is not consent.
+### 4. Android runtime
+A Chrome page is not a reliable always-on microphone service. A persistent Android experience requires a native client with a foreground microphone service, explicit user-started session, persistent notification, lifecycle recovery and clear stop control. Implement foreground-service microphone permissions and Android background-start restrictions for the target Android version. Termux remains useful for experiments but is not the final app runtime. The current 0.5B model is a test backend; do not promise ChatGPT-level quality or real-time performance on it.
 
-### D. Lead and handoff layer
-Store only necessary business-contact data with access controls, retention limits, audit history, and deletion/suppression handling. The agent should create a human-review task rather than making promises or accepting contracts/payments.
+### 5. Optional hosted real-time audio
+A hosted real-time speech service may reduce on-device compute needs but can require paid usage, internet, credentials, privacy disclosures and a separate backend. Do not enable a paid provider without explicit approval. Zero-cost operation is not guaranteed.
 
-## Italy / EU safeguards
+### 6. Telephony
+SIP/PBX or a telephony provider is separate from the voice app. Inbound routing comes first. Outbound dialing remains disabled until qualified review of recipient-specific consent, Italian/EU and destination-country rules, do-not-call registers, caller identification, recording/transcription notices, opt-out and calling-hour requirements. A public business number is not consent. Carrier fees may apply even with open-source software.
 
-Before any automated marketing call is enabled, obtain qualified review of the applicable Italian and recipient-country rules, including consent, national do-not-call registers, lawful contact basis, caller identification, recording/transcription notices, data minimisation, retention, opt-out, and calling-time restrictions. Do not infer consent from a published business phone number. Keep inbound customer-service handling separate from unsolicited marketing.
+## Android-only, zero-spend path
 
-## Build sequence
-
-- [ ] Phase 1 — Approve the agency knowledge base and exact service boundaries.
-- [ ] Phase 2 — Build a model-backed conversation service with structured actions and safety tests.
-- [ ] Phase 3 — Add streaming audio, interruption handling, and a browser-based inbound receptionist test harness.
-- [ ] Phase 4 — Add secure lead storage and human handoff with retention/suppression controls.
-- [ ] Phase 5 — Evaluate and select a telephony route only after checking actual zero-cost availability, provider terms, and legal requirements.
-- [ ] Phase 6 — Enable inbound calls and test with internal numbers.
-- [ ] Phase 7 — Consider outbound calls only for individually approved, legally eligible recipients.
+1. Stabilise and test the current local prototype only as a diagnostic.
+2. Define a native Android app shell and a streaming audio interface that can swap STT/TTS/model backends.
+3. Prototype VAD and interruption handling using test audio, then benchmark on the actual Xiaomi device.
+4. Measure latency, memory, heat, battery impact, Italian/English quality and crash recovery.
+5. Select on-device STT/TTS/model components only after benchmark evidence.
+6. If local full-duplex quality is not achievable on the phone, state that plainly; do not silently switch to a paid cloud API.
+7. Only after reliable conversational testing, add secure lead handoff and then consider inbound telephony.
 
 ## Acceptance tests
 
-- The agent handles at least 20 differently phrased versions of common customer questions without falling back to one fixed script.
-- It asks relevant follow-up questions based on what the caller has already said.
-- It accurately summarises a lead and asks the caller to confirm important details.
-- It refuses to invent prices, guarantees, testimonials, or availability.
-- It hands off when the caller asks for a person or raises a matter outside the approved knowledge base.
-- It immediately respects stop / do-not-contact requests.
-- It discloses automation and does not claim to be human.
-- No call is placed unless the relevant legal and human approval gates pass.
+- At least 20 differently phrased common enquiries receive relevant, context-aware replies.
+- A greeting does not trigger human handoff.
+- A restaurant owner asking for a website receives a relevant answer and one useful follow-up.
+- The agent does not repeat questions already answered in context.
+- User speech interrupts TTS promptly.
+- After each answer, listening resumes without another button press while the session is active.
+- Clear visible indication whenever the microphone is active; stop/mute controls work immediately.
+- No unsupported prices, guarantees, testimonials or availability claims.
+- Explicit human requests are handed off; opt-outs are respected immediately.
+- Recovery is tested after screen lock, app switching, network loss and Android process suspension.
+- No call is placed unless legal and human approval gates pass.
 
 ## Cost and capability honesty
 
-There is no verified, production-ready, zero-cost end-to-end telephone stack configured in this repository. Do not promise free outbound calling. Keep the existing browser demo available as a rehearsal tool until a real conversation engine, audio pipeline, secure handoff, and lawful telephony connection are implemented and tested.
-
-## Candidate implementation stack (to validate before deployment)
-
-- **Conversation/audio orchestration:** LiveKit Agents is the first candidate when real-time WebRTC plus SIP integration is the priority; Pipecat is the alternative when we want finer control over each STT/LLM/TTS stage. Both are open-source frameworks, not turnkey free phone services.
-- **Self-hosted speech/model option:** evaluate faster-whisper or whisper.cpp for speech recognition, Ollama with a suitably small local model for response generation, and Piper for speech synthesis. Benchmark on the actual always-on host before choosing; model quality, latency, language support (Italian and English), RAM/CPU/GPU requirements, and licensing must be checked.
-- **Phone system:** Asterisk can provide a self-hosted PBX, but a PSTN/SIP carrier or an existing eligible phone service is still needed to reach ordinary telephone numbers. Carrier charges, number rental, regulatory obligations, and caller-ID requirements may remain even when all software is open source.
-- **Hosting reality:** GitHub Pages only serves static files; it cannot host the real-time agent backend or PBX. A separate always-on computer/server and secure network configuration are required. Do not expose model or telephony credentials in the browser or repository.
-
-### Candidate choice
-Start with a **browser-based inbound receptionist** using LiveKit Agents or Pipecat and a locally hosted model/audio pipeline if a suitable always-on computer is available. Add Asterisk/SIP only after the browser conversation is reliable and inbound-call legal/privacy controls are approved. Do not build an outbound dialler at this stage.
-
-
-## Phase 2 implementation started: local conversational test harness
-
-Added `voice-agent/local-lab/` on the development branch:
-- `server.py`: Python-standard-library HTTP server that calls a local Ollama `/api/chat` endpoint, constrains recent conversation history, requests a structured JSON response, and returns a bounded action (continue / handoff / suppress / end).
-- `index.html`: browser chat interface with optional speech recognition and speech synthesis, a visible handoff summary, and no persistent transcript storage.
-- `README.md`: Windows/macOS/Linux setup instructions and configuration.
-
-This is an experimental local conversation engine, not yet validated on target hardware. Browser speech recognition is not guaranteed to be local, continuous, low-latency, or available on every device. It is not a PSTN/SIP integration. The default local model is configurable; performance depends on hardware. Before any customer use, run functional, privacy, security, language, hallucination, opt-out, and handoff tests with synthetic data.
+There is no verified, production-ready, zero-cost end-to-end voice/telephone stack configured in this repository. Open-source frameworks do not provide free hosting, compute, phone numbers or carrier minutes. GitHub Pages serves static files only. Do not describe a prototype, commit, or running local server as a finished voice agent.
