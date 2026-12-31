@@ -50,6 +50,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     private val network = Executors.newSingleThreadExecutor()
     private val history = mutableListOf<JSONObject>()
     private var listening = false
+    private var handsFree = false
     private var ttsReady = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,10 +58,24 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         actionBar?.hide()
         database = AgencyLeadDatabase(applicationContext)
         tts = TextToSpeech(this, this)
+        tts.setOnUtteranceProgressListener(object : android.speech.tts.UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) {}
+            override fun onDone(utteranceId: String?) {
+                runOnUiThread {
+                    if (handsFree && !isFinishing) startListeningTurn()
+                }
+            }
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) {
+                runOnUiThread {
+                    if (handsFree && !isFinishing) startListeningTurn()
+                }
+            }
+        })
         buildScreen()
         setupSpeech()
         refresh()
-        status.text = "Ready. Tap Speak to test the microphone. Termux model servers are needed for replies."
+        status.text = "Ready. Tap Start hands-free once. Termux model servers are needed for replies."
     }
 
     private fun buildScreen() {
@@ -83,7 +98,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         content.addView(status)
 
         speakButton = Button(this).apply {
-            text = "🎙 Speak"
+            text = "🎙 Start hands-free"
             isAllCaps = false
             setOnClickListener { toggleListening() }
         }
@@ -174,7 +189,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             override fun onEndOfSpeech() { status.text = "Processing your speech…" }
             override fun onError(error: Int) {
                 listening = false
-                speakButton.text = "🎙 Speak"
+                speakButton.text = if (handsFree) "■ Stop hands-free" else "🎙 Start hands-free"
                 status.text = when (error) {
                     SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
                         "Android speech service rejected microphone access (error 9). App permission is granted; check Android's global Microphone access switch and the speech service's microphone permission."
@@ -188,13 +203,21 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                         "No speech was recognised. Speak clearly and try again."
                     else -> "Speech recognition error $error. Check Android speech service and retry."
                 }
+                if (handsFree && error != SpeechRecognizer.ERROR_NO_MATCH &&
+                    error != SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
+                    handsFree = false
+                    speakButton.text = "🎙 Start hands-free"
+                } else if (handsFree) {
+                    startListeningTurn()
+                }
             }
             override fun onResults(results: Bundle?) {
                 listening = false
-                speakButton.text = "🎙 Speak"
+                speakButton.text = if (handsFree) "■ Stop hands-free" else "🎙 Start hands-free"
                 val said = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
                 if (said.isNullOrBlank()) {
-                    status.text = "I didn't catch that. Tap Speak and try again."
+                    status.text = if (handsFree) "I didn't catch that. Listening again…" else "I didn't catch that. Tap Start hands-free and try again."
+                    if (handsFree) startListeningTurn()
                 } else {
                     appendConversation("You", said)
                     sendToLocalAssistant(said)
@@ -206,18 +229,32 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
 
     private fun toggleListening() {
-        if (listening) {
-            speechRecognizer.stopListening()
+        if (handsFree) {
+            handsFree = false
+            if (listening) speechRecognizer.cancel()
             listening = false
-            speakButton.text = "🎙 Speak"
-            status.text = "Listening stopped."
+            if (ttsReady) tts.stop()
+            speakButton.text = "🎙 Start hands-free"
+            status.text = "Hands-free conversation stopped."
             return
         }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQUEST_AUDIO)
             return
         }
-        if (ttsReady) tts.stop()
+        handsFree = true
+        speakButton.text = "■ Stop hands-free"
+        startListeningTurn()
+    }
+
+    private fun startListeningTurn() {
+        if (!handsFree || listening || isFinishing) return
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            handsFree = false
+            speakButton.text = "🎙 Start hands-free"
+            status.text = "Microphone permission is required."
+            return
+        }
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault())
@@ -227,11 +264,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         try {
             listening = true
-            speakButton.text = "■ Stop listening"
+            status.text = "Listening. Speak naturally; tap Stop hands-free to finish."
             speechRecognizer.startListening(intent)
         } catch (e: Exception) {
             listening = false
-            speakButton.text = "🎙 Speak"
+            handsFree = false
+            speakButton.text = "🎙 Start hands-free"
             status.text = "Could not start speech recognition: ${e.message}"
         }
     }
@@ -264,14 +302,22 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 runOnUiThread {
                     history.add(JSONObject().put("role", "assistant").put("content", reply))
                     appendConversation("Abbasgulagency", reply)
-                    status.text = "Local assistant replied. Tap Speak for your next message."
+                    status.text = if (handsFree) "Answer ready. Speaking, then listening again…" else "Local assistant replied."
                     speakButton.isEnabled = true
-                    if (ttsReady) tts.speak(reply, TextToSpeech.QUEUE_FLUSH, null, "assistant-reply")
+                    if (ttsReady) {
+                        tts.speak(reply, TextToSpeech.QUEUE_FLUSH, null, "assistant-reply")
+                    } else if (handsFree) {
+                        startListeningTurn()
+                    }
                 }
             } catch (e: Exception) {
                 runOnUiThread {
                     status.text = "Speech was received, but the local assistant did not answer. Start both Termux servers. ${e.message}"
                     speakButton.isEnabled = true
+                    if (handsFree) {
+                        handsFree = false
+                        speakButton.text = "🎙 Start hands-free"
+                    }
                 }
             }
         }
@@ -286,7 +332,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     override fun onInit(statusCode: Int) {
         ttsReady = statusCode == TextToSpeech.SUCCESS
-        if (ttsReady) tts.language = Locale.getDefault()
+        if (ttsReady) {
+            tts.language = Locale.getDefault()
+            tts.setSpeechRate(1.08f)
+        }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -344,6 +393,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
 
     override fun onDestroy() {
+        handsFree = false
         if (::speechRecognizer.isInitialized) speechRecognizer.destroy()
         if (::tts.isInitialized) tts.shutdown()
         network.shutdownNow()
