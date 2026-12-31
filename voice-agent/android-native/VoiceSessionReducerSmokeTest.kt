@@ -4,7 +4,7 @@ package agency.voice
  * Dependency-free smoke tests. Run from a Kotlin/JVM test harness by invoking
  * main(), or copy into the Android module's local test source set.
  */
-fun main() {
+fun runVoiceSessionReducerSmokeTest() {
     var session = VoiceSessionSnapshot()
 
     session = VoiceSessionReducer.reduce(session, VoiceSessionEvent.USER_STARTED)
