@@ -62,3 +62,13 @@ Before any automated marketing call is enabled, obtain qualified review of the a
 ## Cost and capability honesty
 
 There is no verified, production-ready, zero-cost end-to-end telephone stack configured in this repository. Do not promise free outbound calling. Keep the existing browser demo available as a rehearsal tool until a real conversation engine, audio pipeline, secure handoff, and lawful telephony connection are implemented and tested.
+
+## Candidate implementation stack (to validate before deployment)
+
+- **Conversation/audio orchestration:** LiveKit Agents is the first candidate when real-time WebRTC plus SIP integration is the priority; Pipecat is the alternative when we want finer control over each STT/LLM/TTS stage. Both are open-source frameworks, not turnkey free phone services.
+- **Self-hosted speech/model option:** evaluate faster-whisper or whisper.cpp for speech recognition, Ollama with a suitably small local model for response generation, and Piper for speech synthesis. Benchmark on the actual always-on host before choosing; model quality, latency, language support (Italian and English), RAM/CPU/GPU requirements, and licensing must be checked.
+- **Phone system:** Asterisk can provide a self-hosted PBX, but a PSTN/SIP carrier or an existing eligible phone service is still needed to reach ordinary telephone numbers. Carrier charges, number rental, regulatory obligations, and caller-ID requirements may remain even when all software is open source.
+- **Hosting reality:** GitHub Pages only serves static files; it cannot host the real-time agent backend or PBX. A separate always-on computer/server and secure network configuration are required. Do not expose model or telephony credentials in the browser or repository.
+
+### Candidate choice
+Start with a **browser-based inbound receptionist** using LiveKit Agents or Pipecat and a locally hosted model/audio pipeline if a suitable always-on computer is available. Add Asterisk/SIP only after the browser conversation is reliable and inbound-call legal/privacy controls are approved. Do not build an outbound dialler at this stage.
