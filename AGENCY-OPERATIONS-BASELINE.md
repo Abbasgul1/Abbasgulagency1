@@ -1,13 +1,13 @@
 # Abbasgulagency — Operating Baseline
 
-Last reviewed: 28 December 2026
+Last reviewed: 31 December 2026
 
 ## Verified starting point
 
 - Repository: `Abbasgul1/Abbasgulagency1`, default branch `main`.
 - The root `README.md` describes a lightweight single-page starter site.
-- The root `index.html` was still branded "WEB STUDIO" and linked to the placeholder `hello@example.com`.
-- A branded Abbasgulagency landing-page rebuild has been prepared on the separate branch `agency-website-rebuild`. It is not merged or confirmed published.
+- The current `main/index.html` is branded Abbasgulagency and uses `zackxaar778@gmail.com`; the prior WEB STUDIO/hello@example.com description is stale.
+- The `agency-website-rebuild` branch is a separate, diverged design candidate; compare before merging. Source presence on either branch does not verify production deployment.
 - The connected Gmail sender was previously identified as `zackxaar778@gmail.com`; sender authentication, reputation, provider limits and physical postal disclosure are not yet established.
 - The agency has an active daily worldwide outreach automation. It must not be treated as proof that research, demos, delivery or sends occurred.
 
@@ -67,3 +67,60 @@ Progress means a verified artifact or business outcome: a tested website change,
 ## Website launch control
 
 See [AGENCY-WEBSITE-LAUNCH-CHECKLIST.md](AGENCY-WEBSITE-LAUNCH-CHECKLIST.md) for the current source-level review, publication blockers and verification requirements. Do not treat the rebuild branch as production-ready until those checks pass.
+
+
+## Premium design, motion and buyer psychology standard (31 December 2026)
+
+### Design direction — quality before volume
+Every agency-site improvement and prospect demo must be business-specific, premium and reviewable. The intended art direction is cinematic and realistic: strong composition, deliberate lighting, tactile materials, photorealistic imagery, controlled depth, restrained motion graphics, scroll-led storytelling and interactive 3D only where it explains or enhances the offer. Avoid generic templates, decorative overload, autoplay distractions, gratuitous parallax and 3D effects that slow or obstruct the experience. Never imply that a static mockup is a functioning interactive model.
+
+Use a clear visual system: distinctive but legible typography, consistent spacing, restrained palette, accessible contrast, clear hierarchy, concise value proposition, evidence-backed content and one primary next action per section. The first screen must immediately communicate what the business does, who it serves and what visitors can do next. Use genuine, rights-cleared imagery and verified business facts only.
+
+### Responsive and performance gate
+Test narrow and standard phones, tablets in portrait and landscape, laptops, desktop and wide screens. Verify navigation, text wrapping, touch targets, forms, calls to action, media and interactive elements. Prevent horizontal overflow, clipped content, inaccessible controls and layout shifts. Optimise assets, lazy-load non-critical media, avoid unnecessary libraries, and provide static or lightweight fallbacks for low-powered devices. Respect prefers-reduced-motion and never make essential information depend on animation. Test keyboard access, visible focus, semantic headings, labels and contrast. Record actual test viewports, browser, defects and retest outcome; do not claim device testing without evidence.
+
+### Ethical buyer psychology and marketing research
+Use credible, current evidence from peer-reviewed research, academic institutions and established UX research organisations. Research first impressions, visual attention, cognitive fluency, perceived credibility, trust, perceived risk, social proof, authority, reciprocity, choice architecture, loss aversion, storytelling, buyer journeys, B2B buying committees and objection handling. For each finding, record the source, publication date, research context, limitations and a practical design or sales hypothesis. Do not treat correlation, one experiment or a vendor benchmark as a universal conversion guarantee.
+
+Apply findings ethically:
+- Make the offer, audience and next step easy to understand.
+- Put relevant proof and transparent business information where users need it.
+- Show real process, scope, limitations, contact details and pricing information when confirmed.
+- Reduce genuine friction in navigation, forms and enquiry flows; ask only for information needed at that step.
+- Use real testimonials, case studies and credentials only with verification and permission.
+- Use truthful, specific value propositions and one low-friction call to action.
+- Explain genuine costs, trade-offs and limitations before commitment.
+- Test design hypotheses with usability observation and measurable outcomes.
+
+Prohibited: fabricated scarcity or countdowns, false urgency, fake reviews or testimonials, invented case studies or performance claims, hidden fees, deceptive defaults, forced continuity, misleading buttons, shame-based copy, pressure tactics or exploitation of vulnerable users. Design should help customers make informed choices, not manipulate them.
+
+### Prospect impression and consultative sales
+Before making a demo, verify the business identity, active status, services, location, brand cues and observable website need. Build a tailored concept that makes one specific improvement visible. Label it clearly as a concept, keep it private/unlisted until reviewed, verify its URL and test its key interactions before any invitation. Never portray a concept as commissioned, endorsed or live for the prospect.
+
+Sales sequence: verified observation → customer-relevant problem hypothesis → visual demonstration → explain practical benefit and limitations → invite feedback → understand goals and objections → agree written scope and price → proceed only after explicit acceptance. Never insult the existing site or promise increased revenue/conversions without evidence. Distinguish interest, request for information, objection, automatic reply, proposal, agreed scope and paid project.
+
+### Research-to-practice log
+For each daily research block, capture:
+1. Question and customer segment.
+2. Source and date, plus study design/sample/context when available.
+3. Main finding and limitations.
+4. One testable implication for landing-page hierarchy, motion, trust, copy or sales.
+5. How it will be tested (usability task, user feedback or analytics metric).
+6. Result, once observed.
+
+### Evidence reviewed 31 December 2026
+- Nielsen Norman Group, “Prominence-Interpretation Theory” (2018): visual prominence affects which credibility cues users notice and how they interpret them. Use prominence deliberately; prominent distracting or suspicious elements can damage credibility.
+- Nielsen Norman Group, “Trustworthiness in Web Design: 4 Credibility Factors” (2016): design quality, upfront disclosure, comprehensive/current content and connection to the wider web are useful trust-building considerations.
+- Nielsen Norman Group, “First Impressions Matter” (2017): early aesthetic impressions can shape perceived relevance, credibility and usability; visual appeal must not substitute for actual usability.
+- Baymard Institute, “Checkout UX 2026” (updated 3 November 2026): its benchmark reports substantial desktop/mobile checkout usability shortcomings. Treat its figures as Baymard's benchmark, not a universal forecast; translate findings into clearer forms, transparent delivery/payment details and reduced friction.
+- Decision Support Systems, “Effects of visual-preview and information-sidedness features on website persuasiveness” (January 2025): the study reports that visual previews and balanced information can improve perceived persuasiveness and evaluation in its tested context. Treat this as a research lead, not a guarantee for every sector.
+
+References:
+- https://www.nngroup.com/articles/prominence-interpretation-theory/
+- https://www.nngroup.com/articles/trustworthy-design/
+- https://www.nngroup.com/articles/first-impressions-human-automaticity/
+- https://baymard.com/research-articles/current-state-of-checkout-ux
+- https://www.sciencedirect.com/science/article/pii/S0167923624001945
+
+### Current implementation boundary
+The main and agency-website-rebuild branches both contain a branded Abbasgulagency landing-page source with responsive CSS breakpoints and a CSS-based illustrative website preview. The preview is not a photorealistic 3D model. No browser/device QA or production deployment is certified by this source inspection. Before calling the agency site cinematic/3D-ready, implement and test a genuine, lightweight visual asset or interactive model where useful, and verify motion, reduced-motion fallback and responsive behaviour. Keep production claims separate from source-code evidence and follow the launch checklist before publication.
