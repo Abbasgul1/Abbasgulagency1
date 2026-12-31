@@ -23,3 +23,8 @@ android {
         jvmTarget = "17"
     }
 }
+
+dependencies {
+    // On-device streaming ASR, VAD and TTS; integration is staged and not yet wired to the UI.
+    implementation("com.github.k2-fsa:sherpa-onnx:v2.0.1")
+}
