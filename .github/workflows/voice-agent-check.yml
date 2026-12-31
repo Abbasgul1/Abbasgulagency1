@@ -1,0 +1,48 @@
+name: Voice agent prototype checks
+
+on:
+  pull_request:
+    paths:
+      - "voice-agent/**"
+      - ".github/workflows/voice-agent-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML structure and extract inline JavaScript
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          source = Path("voice-agent/index.html").read_text(encoding="utf-8")
+
+          class Validator(HTMLParser):
+              def error(self, message):
+                  raise RuntimeError(message)
+
+          Validator().feed(source)
+          if "<title>" not in source or "Voice Desk" not in source:
+              raise SystemExit("Expected page title was not found.")
+
+          start = source.rfind("<script>")
+          end = source.rfind("</script>")
+          if start < 0 or end <= start:
+              raise SystemExit("Inline application script was not found.")
+
+          Path("/tmp/voice-agent.js").write_text(
+              source[start + len("<script>"):end], encoding="utf-8"
+          )
+          print("HTML parsed; inline JavaScript extracted.")
+          PY
+
+      - name: Check JavaScript syntax
+        run: node --check /tmp/voice-agent.js
