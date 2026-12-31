@@ -108,7 +108,7 @@ class VoiceSessionCoordinator(
         microphone.start(
             onAudioFrame = { /* Frame buffering/VAD belongs in the Android adapter. */ },
             onSpeechStarted = { onSpeechStarted() },
-            onSpeechEnded = { /* Adapter forwards a completed audio turn to onSpeechTurn. */ },
+            onSpeechEnded = { audio -> onSpeechTurn(audio) },
             onFailure = { fail(it) }
         )
     }
@@ -135,8 +135,15 @@ class VoiceSessionCoordinator(
     private fun fail(message: String) {
         microphone.stop()
         tts.stop()
-        transition(VoiceSessionEvent.FAILURE)
-        observer.onStateChanged(currentSnapshot().copy(lastError = message))
+        val next = synchronized(lock) {
+            snapshot = VoiceSessionReducer.reduce(
+                snapshot,
+                VoiceSessionEvent.FAILURE,
+                message
+            )
+            snapshot
+        }
+        observer.onStateChanged(next)
     }
 
     private fun remember(line: String) {
