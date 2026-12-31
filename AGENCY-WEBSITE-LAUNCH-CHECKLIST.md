@@ -1,17 +1,17 @@
 # Abbasgulagency website launch readiness
 
-Last reviewed: 28 December 2026
+Last reviewed: 31 December 2026
 
 This checklist records source-level checks only. It does not certify deployment, legal compliance, accessibility conformance, search indexing or production performance.
 
 ## Current repository state
 
 - Default branch: `main`.
-- `main/index.html` is still the generic WEB STUDIO starter and contains the placeholder `hello@example.com`.
+- `main/index.html` is now branded Abbasgulagency and uses `zackxaar778@gmail.com`; this was verified by reading the current source on 31 December 2026.
 - `agency-website-rebuild/index.html` is the branded Abbasgulagency landing-page candidate.
-- The branded candidate has no external script or stylesheet dependencies, no form, no privacy page/notice and no published business postal address in its source.
+- Both inspected source branches use a mailto contact route and have no contact form or privacy notice in the source. No verified 3D model or photorealistic motion asset is present; the hero is a CSS website mockup. No published postal disclosure was identified in the source.
 - The candidate uses `zackxaar778@gmail.com` as its public contact address. The connected Gmail sender identity and send-as permission have not been independently verified.
-- No production URL, GitHub Pages configuration, deployment completion or live-site response has been verified.
+- The user has reported successful deployment, but this repository inspection did not establish the exact production URL or independently verify the live response or GitHub Pages configuration.
 
 ## Candidate source checks
 
@@ -37,7 +37,7 @@ This checklist records source-level checks only. It does not certify deployment,
 1. Confirm the legal/business identity to be represented by Abbasgulagency and the public contact address.
 2. Confirm that the published Gmail mailbox is authorised and monitored for customer enquiries.
 3. Write and review a privacy notice appropriate to actual contact handling, logs, analytics and any cookies. Do not claim analytics/cookie practices that are not implemented.
-4. Decide whether the branded branch should replace the generic default-branch homepage; review the branch diff and existing pull request before merging.
+4. Compare the now-branded main source with the diverged `agency-website-rebuild` branch before merging or replacing anything; do not overwrite newer main changes.
 5. Confirm the hosting destination and deployment settings. Do not assume GitHub Pages is enabled.
 6. Deploy only after the above decisions and verify the exact public URL from an external browser.
 7. Test responsive rendering, keyboard operation, contrast, links, mailto behaviour, browser compatibility, page performance and basic search metadata.
@@ -45,4 +45,12 @@ This checklist records source-level checks only. It does not certify deployment,
 
 ## Current decision
 
-The branded rebuild is the preferred source candidate, but it is not approved as production-ready. Keep it unmerged/unpublished until the identity, privacy, contact and deployment blockers are resolved.
+The current main source is branded, but source inspection alone does not approve production readiness. The user reports deployment; verify the exact live URL separately. Keep the diverged rebuild branch unmerged until its differences and the identity, privacy, contact and hosting checks are reconciled.
+
+## Premium design and conversion-quality additions (31 December 2026)
+
+- Design priority: cinematic, realistic, business-specific landing pages; photorealistic or licensed imagery; restrained motion graphics; realistic lighting/materials; and interactive 3D only where it adds genuine value.
+- The current hero is a CSS website mockup, not a photorealistic render or 3D model. Do not describe the current implementation as full cinematic/3D work until a real asset/model is added and tested.
+- Device QA must cover small/standard phones, tablet portrait/landscape, laptop, desktop and wide displays, including keyboard, focus, contrast, reduced motion, overflow, navigation, forms and primary CTAs.
+- Use ethical buyer psychology: clarity, credible evidence, transparent disclosures, relevant social proof only when real, low-friction next steps and honest objection handling. No fake scarcity, fake testimonials, false urgency or fabricated results.
+- Research references and design implications are documented in the Premium design, motion and buyer psychology section of AGENCY-OPERATIONS-BASELINE.md.
