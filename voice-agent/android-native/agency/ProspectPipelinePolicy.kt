@@ -60,16 +60,43 @@ object ProspectPipelinePolicy {
         if (record.id.isBlank()) reasons += "Prospect ID is missing."
         if (record.businessName.isBlank()) reasons += "Business name is missing."
 
-        if (requested >= ProspectStage.VERIFIED) {
+        if (requested != ProspectStage.RESEARCH &&
+            requested != ProspectStage.NEEDS_VERIFICATION &&
+            requested != ProspectStage.SUPPRESSED &&
+            requested != ProspectStage.DISQUALIFIED
+        ) {
             if (!record.identityVerified) reasons += "Business identity is not verified."
             if (!record.operatingStatusVerified) reasons += "Operating status is not verified."
         }
 
-        if (requested >= ProspectStage.QUALIFIED &&
-            record.websiteNeedEvidence.isNullOrBlank()
+        if (requested in setOf(
+                ProspectStage.QUALIFIED,
+                ProspectStage.CONTACT_ELIGIBLE,
+                ProspectStage.CONTACTED,
+                ProspectStage.INTERESTED,
+                ProspectStage.DEMO_PREPARED,
+                ProspectStage.PROPOSAL_SENT,
+                ProspectStage.ACCEPTED,
+                ProspectStage.INVOICED,
+                ProspectStage.PAYMENT_CONFIRMED,
+                ProspectStage.DELIVERY,
+                ProspectStage.COMPLETED
+            ) && record.websiteNeedEvidence.isNullOrBlank()
         ) reasons += "Evidence of website need is missing."
 
-        if (requested >= ProspectStage.CONTACT_ELIGIBLE) {
+        if (requested in setOf(
+                ProspectStage.CONTACT_ELIGIBLE,
+                ProspectStage.CONTACTED,
+                ProspectStage.INTERESTED,
+                ProspectStage.DEMO_PREPARED,
+                ProspectStage.PROPOSAL_SENT,
+                ProspectStage.ACCEPTED,
+                ProspectStage.INVOICED,
+                ProspectStage.PAYMENT_CONFIRMED,
+                ProspectStage.DELIVERY,
+                ProspectStage.COMPLETED
+            )
+        ) {
             if (record.optedOut) reasons += "Prospect has opted out."
             if (!record.contactPermissionOrLawfulBasisDocumented) {
                 reasons += "No documented permission or lawful basis for this contact."
