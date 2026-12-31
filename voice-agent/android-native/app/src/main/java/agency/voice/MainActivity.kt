@@ -152,7 +152,20 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             speakButton.isEnabled = false
             return
         }
-        speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this)
+        // Prefer Android's on-device recognizer when the device advertises one.
+        // This avoids relying unnecessarily on a remote Google speech service.
+        speechRecognizer = try {
+            if (android.os.Build.VERSION.SDK_INT >= 31 &&
+                SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
+                status.text = "Using Android on-device speech recognition."
+                SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+            } else {
+                status.text = "Using the installed Android speech service."
+                SpeechRecognizer.createSpeechRecognizer(this)
+            }
+        } catch (_: Exception) {
+            SpeechRecognizer.createSpeechRecognizer(this)
+        }
         speechRecognizer.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) { status.text = "Microphone is ready. Speak now." }
             override fun onBeginningOfSpeech() { status.text = "Hearing you…" }
@@ -162,7 +175,19 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             override fun onError(error: Int) {
                 listening = false
                 speakButton.text = "🎙 Speak"
-                status.text = "Speech recognition error $error. Check microphone permission and Android speech service, then tap Speak again."
+                status.text = when (error) {
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
+                        "Android speech service rejected microphone access (error 9). App permission is granted; check Android's global Microphone access switch and the speech service's microphone permission."
+                    SpeechRecognizer.ERROR_CLIENT ->
+                        "Speech service client error. Close other apps using the microphone, then retry."
+                    SpeechRecognizer.ERROR_RECOGNIZER_BUSY ->
+                        "Speech service is busy. Wait a moment and retry."
+                    SpeechRecognizer.ERROR_SERVER, SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
+                        "Speech service/network error. Check the installed speech service and connection."
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
+                        "No speech was recognised. Speak clearly and try again."
+                    else -> "Speech recognition error $error. Check Android speech service and retry."
+                }
             }
             override fun onResults(results: Bundle?) {
                 listening = false
@@ -198,6 +223,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault())
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
         }
         try {
             listening = true
