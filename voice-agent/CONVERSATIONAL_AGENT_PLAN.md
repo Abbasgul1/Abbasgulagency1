@@ -72,3 +72,13 @@ There is no verified, production-ready, zero-cost end-to-end telephone stack con
 
 ### Candidate choice
 Start with a **browser-based inbound receptionist** using LiveKit Agents or Pipecat and a locally hosted model/audio pipeline if a suitable always-on computer is available. Add Asterisk/SIP only after the browser conversation is reliable and inbound-call legal/privacy controls are approved. Do not build an outbound dialler at this stage.
+
+
+## Phase 2 implementation started: local conversational test harness
+
+Added `voice-agent/local-lab/` on the development branch:
+- `server.py`: Python-standard-library HTTP server that calls a local Ollama `/api/chat` endpoint, constrains recent conversation history, requests a structured JSON response, and returns a bounded action (continue / handoff / suppress / end).
+- `index.html`: browser chat interface with optional speech recognition and speech synthesis, a visible handoff summary, and no persistent transcript storage.
+- `README.md`: Windows/macOS/Linux setup instructions and configuration.
+
+This is an experimental local conversation engine, not yet validated on target hardware. Browser speech recognition is not guaranteed to be local, continuous, low-latency, or available on every device. It is not a PSTN/SIP integration. The default local model is configurable; performance depends on hardware. Before any customer use, run functional, privacy, security, language, hallucination, opt-out, and handoff tests with synthetic data.
