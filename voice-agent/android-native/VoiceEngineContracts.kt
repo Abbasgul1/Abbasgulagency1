@@ -16,7 +16,7 @@ interface MicrophoneInput {
     fun start(
         onAudioFrame: (ByteArray) -> Unit,
         onSpeechStarted: () -> Unit,
-        onSpeechEnded: () -> Unit,
+        onSpeechEnded: (ByteArray) -> Unit,
         onFailure: (String) -> Unit
     )
 
