@@ -61,3 +61,8 @@ py server.py
 The server binds to 127.0.0.1 by default and sends prompts to the local Ollama service. Conversation history stays in the browser page memory and is not saved by this app. Browser microphone recognition may be handled by the browser or its provider; check browser privacy behaviour before using real customer information. Use synthetic test data only.
 
 Do not expose this server to the public internet. Do not enter credentials or sensitive personal data. Real inbound or outbound telephone calls require a separately secured real-time audio/telephony service, qualified legal review, and explicit operational approval. Automated marketing calls must not be made without the required recipient-specific legal permission.
+
+
+## Android phone path
+
+For Android-only setup, follow [ANDROID_SETUP.md](ANDROID_SETUP.md). It uses Termux plus the upstream llama.cpp server running on the same phone, with this local Python bridge and the browser UI. This path is experimental and device-dependent; it is not an APK or a phone-call service.
