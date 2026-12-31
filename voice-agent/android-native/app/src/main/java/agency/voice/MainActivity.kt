@@ -208,7 +208,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     handsFree = false
                     speakButton.text = "🎙 Start hands-free"
                 } else if (handsFree) {
-                    startListeningTurn()
+                    android.os.Handler(mainLooper).postDelayed({ startListeningTurn() }, 600)
                 }
             }
             override fun onResults(results: Bundle?) {
@@ -217,7 +217,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 val said = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
                 if (said.isNullOrBlank()) {
                     status.text = if (handsFree) "I didn't catch that. Listening again…" else "I didn't catch that. Tap Start hands-free and try again."
-                    if (handsFree) startListeningTurn()
+                    if (handsFree) android.os.Handler(mainLooper).postDelayed({ startListeningTurn() }, 600)
                 } else {
                     appendConversation("You", said)
                     sendToLocalAssistant(said)
@@ -277,7 +277,6 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     private fun sendToLocalAssistant(userText: String) {
         history.add(JSONObject().put("role", "user").put("content", userText))
         status.text = "Thinking with the local model…"
-        speakButton.isEnabled = false
         val snapshot = history.takeLast(14).map { JSONObject(it.toString()) }
         network.execute {
             try {
@@ -303,7 +302,6 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     history.add(JSONObject().put("role", "assistant").put("content", reply))
                     appendConversation("Abbasgulagency", reply)
                     status.text = if (handsFree) "Answer ready. Speaking, then listening again…" else "Local assistant replied."
-                    speakButton.isEnabled = true
                     if (ttsReady) {
                         tts.speak(reply, TextToSpeech.QUEUE_FLUSH, null, "assistant-reply")
                     } else if (handsFree) {
@@ -313,7 +311,6 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             } catch (e: Exception) {
                 runOnUiThread {
                     status.text = "Speech was received, but the local assistant did not answer. Start both Termux servers. ${e.message}"
-                    speakButton.isEnabled = true
                     if (handsFree) {
                         handsFree = false
                         speakButton.text = "🎙 Start hands-free"
