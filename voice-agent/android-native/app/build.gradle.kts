@@ -26,5 +26,5 @@ android {
 
 dependencies {
     // On-device streaming ASR, VAD and TTS; integration is staged and not yet wired to the UI.
-    implementation("com.github.k2-fsa:sherpa-onnx:v2.0.1")
+    implementation("com.github.k2-fsa.sherpa-onnx:sherpa-onnx:v1.13.5")
 }
