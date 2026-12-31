@@ -54,12 +54,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        actionBar?.hide()
         database = AgencyLeadDatabase(applicationContext)
         tts = TextToSpeech(this, this)
         buildScreen()
         setupSpeech()
         refresh()
-        status.text = "Ready. Start the local Termux servers, then tap Speak."
+        status.text = "Ready. Tap Speak to test the microphone. Termux model servers are needed for replies."
     }
 
     private fun buildScreen() {
@@ -83,6 +84,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
         speakButton = Button(this).apply {
             text = "🎙 Speak"
+            isAllCaps = false
             setOnClickListener { toggleListening() }
         }
         content.addView(speakButton)
@@ -152,7 +154,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this)
         speechRecognizer.setRecognitionListener(object : RecognitionListener {
-            override fun onReadyForSpeech(params: Bundle?) { status.text = "Listening… speak now." }
+            override fun onReadyForSpeech(params: Bundle?) { status.text = "Microphone is ready. Speak now." }
             override fun onBeginningOfSpeech() { status.text = "Hearing you…" }
             override fun onRmsChanged(rmsdB: Float) {}
             override fun onBufferReceived(buffer: ByteArray?) {}
@@ -160,7 +162,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             override fun onError(error: Int) {
                 listening = false
                 speakButton.text = "🎙 Speak"
-                status.text = "Speech input stopped (code $error). Tap Speak to try again."
+                status.text = "Speech recognition error $error. Check microphone permission and Android speech service, then tap Speak again."
             }
             override fun onResults(results: Bundle?) {
                 listening = false
@@ -242,7 +244,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    status.text = "Cannot reach local model. Check that both Termux servers are running. ${e.message}"
+                    status.text = "Speech was received, but the local assistant did not answer. Start both Termux servers. ${e.message}"
                     speakButton.isEnabled = true
                 }
             }
