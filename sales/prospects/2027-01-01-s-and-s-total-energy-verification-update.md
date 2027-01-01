@@ -7,13 +7,13 @@ Status: IDENTITY CORROBORATED; WEBSITE GAP UNCONFIRMED; DIRECT CONTACT NOT YET M
 - Trading name in public listings: S and S Total Energy Solutions Roofing and General Contractors.
 - Address: 212 Green River Trail, Fort Worth, TX 76103.
 - Phone: (682) 597-0339.
-- City of Richardson March 2020 permit report identifies S and S Total Energy Solutions as contractor at this Fort Worth address and lists the same phone number. It does NOT show an email address.
-- City of Midlothian September 2022 permit archive lists Robert Sprowls, S and S Total Energy Solutions, the Fort Worth address, the same phone number, and robertwithsands@gmail.com. This is the source for the email, not the Richardson record.
+- City of Richardson March 2020 permit report identifies S and S Total Energy Solutions as contractor at this Fort Worth address and lists the same phone number. It does not show an email address.
+- City of Midlothian September 2022 permit archive lists Robert Sprowls, S and S Total Energy Solutions, the Fort Worth address, the same phone number, and a business contact email. The email address itself is intentionally kept out of this public repository and should be handled only in the private agency pipeline.
 - BuildZoom independently matches the business name variant, address and phone. Its licensing data is not sufficient to claim current license or insurance status.
 - A LinkedIn profile associates Robert Sprowls with S and S Total Energy Solutions Roofing in Fort Worth. This is a profile association, not proof of authority to approve a website project.
 
 ## Public contact route (not yet used)
-The City of Midlothian permit archive dated September 20, 2022 displays robertwithsands@gmail.com alongside Robert Sprowls and the contractor record. It is a public business-permit contact, but it is more than four years old as of this report date. Reconfirm current validity and intended business use before sending.
+The City of Midlothian permit archive dated September 20, 2022 contains a contact email alongside Robert Sprowls and the contractor record. It is more than four years old as of this report date. The address must be checked for current validity and intended business use before sending. The exact address is excluded from this public report.
 No phone call, email, social message, or other direct contact has been made by Abbasgulagency/ChatGPT.
 
 ## Website finding
@@ -40,7 +40,7 @@ Do not send until the sender's accurate identity, valid physical postal address,
 
 ## Pipeline scoreboard
 - Business identity/address/phone corroborated by multiple public records: yes
-- Public email found in a 2022 municipal record: yes; current validity unconfirmed
+- Public contact email found in a 2022 municipal record: yes; current validity unconfirmed; exact address held privately
 - Official company domain found: no
 - Website gap directly confirmed: no
 - Direct contact made: no
