@@ -27,7 +27,7 @@ These businesses surfaced in public search. Their official websites were found, 
 - EJ General Construction — https://www.ejgeneralconstruction.com/
 - Eric Cantu Remodeling — https://www.ericcantuhomes.com/
 
-AE Construction was mentioned as a possible lead in an earlier pass, but its current activity and lack of an official website were not adequately verified. Status: WEBSITE_CHECK_PENDING. Do not contact or count it as qualified until those checks are complete.
+AE Construction LLC was mentioned as a possible lead in an earlier pass. Follow-up research found its listed website, https://aeconstructiontx.com/, in multiple public business directories. It is therefore excluded from the no-website campaign. This corrects the earlier unsupported suggestion that it might lack a website. Sources: https://www.glonstruct.com/US/Dallas/102552341429192/AE-Construction-LLC and https://contractors.curbwaste.com/general-contractors/tx/dallas-county/ae-construction-llc-dallas/.
 
 ## Best initial positioning
 Abbasgulagency designs premium, responsive websites for construction and home-improvement businesses. The website should make services easy to understand, present verified project work professionally, establish trust through real credentials, and make enquiries straightforward. Never promise rankings, leads or sales.
